@@ -19,7 +19,7 @@ Secret: provider-specific, for example `ANTHROPIC_API_KEY` for an Anthropic mode
   env:
     ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     PI_MODEL: anthropic/<model-id>
-    SKILL_PATH: .agents/skills/<skill-name>/SKILL.md
+    SKILL_PATH: <actuator-skill-path>
   run: |
     set -o pipefail
     pi --no-session --skill "$SKILL_PATH" --model "$PI_MODEL" --print -- "$PROMPT" \

@@ -41,6 +41,8 @@ jobs:
          github.event.comment.author_association == 'COLLABORATOR')
       )
     runs-on: ubuntu-latest
+    env:
+      SKILL_PATH: <actuator-skill-path>
     steps:
       - name: Check iterate marker to bound work-in-progress
         id: agent_gate
@@ -134,6 +136,10 @@ jobs:
         if: steps.agent_gate.outputs.run_agent == 'true'
         run: bun install --frozen-lockfile
 
+      - name: Install Pi
+        if: steps.agent_gate.outputs.run_agent == 'true'
+        run: npm install -g @earendil-works/pi-coding-agent
+
       # --- Iteration path: a /iterate comment refines the existing PR ---
       # Iteration is one actuator pass over reviewer feedback, not a fresh sense->control->actuate cycle.
       - name: Actuator — iterate on feedback
@@ -141,7 +147,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FORCE_COLOR: "3"
+          PI_MODEL: anthropic/claude-sonnet-4-6
           GITHUB_REPOSITORY: ${{ github.repository }}
           PR_NUMBER: ${{ steps.agent_gate.outputs.number }}
           COMMENT_BODY: ${{ github.event.comment.body }}
@@ -157,14 +163,9 @@ jobs:
             --pr-number "$PR_NUMBER" \
             --comment-body "$COMMENT_BODY" > /tmp/agent-prompt.md
 
-          # NOTE: replace with your agent runner from references/agent-runner-templates.md
-          bunx @humanlayer/cli@latest codelayer \
-            --provider anthropic --model claude-sonnet-4-6 --thinking high \
-            --prompt "$(cat /tmp/agent-prompt.md)" \
-            2>&1 | tee /tmp/agent-output.txt
-
-          # NOTE: replace with agent-specific extraction from references/agent-runner-templates.md
-          cat /tmp/agent-output.txt | sed 's/\x1b\[[0-9;]*m//g' > /tmp/pr-body.md
+          # NOTE: For another agent, use the runner and response extraction in references/agent-runner-templates.md.
+          pi --no-session --skill "$SKILL_PATH" --model "$PI_MODEL" --thinking high --print -- "$(cat /tmp/agent-prompt.md)" \
+            | tee /tmp/agent-output.txt /tmp/pr-body.md
 
       # --- Scheduled / manual path: one sense -> control -> actuate iteration ---
       # If your sensor and controller are fused into the agent (or into one tool), collapse
@@ -194,7 +195,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FORCE_COLOR: "3"
+          PI_MODEL: anthropic/claude-opus-4-8
         run: |
           set -o pipefail
           MEMORY_CONTENT="$(cat .github/agent-memory/<task-slug>.md)"
@@ -213,19 +214,9 @@ jobs:
           EOF
           )"
 
-          # NOTE: replace this block with your agent runner from references/agent-runner-templates.md.
-          # Each agent has different output formats — see that file for extraction steps.
-          bunx @humanlayer/cli@latest codelayer \
-            --provider anthropic --model claude-opus-4-8 --thinking high \
-            --prompt "$PROMPT" \
-            2>&1 | tee /tmp/agent-output.txt
-
-      # NOTE: response extraction is agent-specific — see references/agent-runner-templates.md.
-      - name: Extract PR body
-        if: steps.agent_gate.outputs.run_agent == 'true' && github.event_name != 'issue_comment'
-        run: |
-          # CodeLayer example — strip ANSI codes. Replace with your agent's extraction.
-          cat /tmp/agent-output.txt | sed 's/\x1b\[[0-9;]*m//g' > /tmp/pr-body.md
+          # NOTE: For another agent, use the runner and response extraction in references/agent-runner-templates.md.
+          pi --no-session --skill "$SKILL_PATH" --model "$PI_MODEL" --thinking high --print -- "$PROMPT" \
+            | tee /tmp/agent-output.txt /tmp/pr-body.md
 
       - name: Push and create PR
         if: steps.agent_gate.outputs.run_agent == 'true' && github.event_name != 'issue_comment'

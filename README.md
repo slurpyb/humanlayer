@@ -114,3 +114,5 @@ Then in your project:
 ```
 /design-control-loop
 ```
+
+For Pi, run `pi install ./plugins/design-control-loop` from a local checkout, then invoke `/skill:design-control-loop` in your project.
