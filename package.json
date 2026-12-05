@@ -1,0 +1,11 @@
+{
+  "name": "@humanlayer/skills",
+  "version": "1.1.0",
+  "description": "Coding-agent skills from HumanLayer",
+  "license": "MIT",
+  "repository": "https://github.com/humanlayer/skills",
+  "keywords": ["pi-package", "agent-skills", "coding-agents"],
+  "pi": {
+    "skills": ["./plugins/*/skills"]
+  }
+}
