@@ -1,9 +1,9 @@
 ---
 name: improve-claude-md
-description: improve a CLAUDE.md file using <important if> blocks to improve instruction adherence
+description: improve a CLAUDE.md or AGENTS.md file using <important if> blocks to improve instruction adherence
 ---
 
-When the user provides a CLAUDE.md file (or asks you to improve one), rewrite it following the principles and structure below.
+When the user provides a `CLAUDE.md` file (or asks you to improve one), rewrite it following the principles and structure below. In Pi, the user can also select `AGENTS.md` as the target. If the target is unclear, ask which file to improve.
 
 ## Core Problem
 
@@ -15,7 +15,7 @@ This means Claude will ignore parts of your CLAUDE.md it deems irrelevant. The m
 
 ## Solution: `<important if="condition">` Blocks
 
-Wrap conditionally-relevant sections of the CLAUDE.md in `<important if="condition">` XML tags. This exploits the same XML tag pattern used in Claude Code's own system prompt, giving the model an explicit relevance signal that cuts through the "may or may not be relevant" framing.
+Wrap conditionally-relevant sections of the selected file in `<important if="condition">` XML tags to give the model an explicit relevance signal. In Claude Code, this uses the same XML tag pattern as its system prompt to cut through the "may or may not be relevant" framing.
 
 ## Principles
 
@@ -64,7 +64,7 @@ Prefer to keep the file concise.
 
 ### 4. Less is more
 
-- Frontier models can reliably follow a few hundred. Claude Code's system prompt and tools already use ~50 of those. Your CLAUDE.md should be as lean as possible.
+- Frontier models can reliably follow a few hundred. Claude Code's system prompt and tools already use ~50 of those. Keep the selected file as lean as possible.
 - Cut any instruction that a linter, formatter, or pre-commit hook can enforce
 - Cut any instruction the agent can discover from existing code patterns. LLMs are in-context learners — if your codebase consistently uses a pattern, the agent will follow it after a few searches.
 - Cut code snippets. They go stale and bloat the file. Use file path references instead (e.g., "see `src/utils/example.ts` for the pattern").
@@ -75,10 +75,10 @@ Do not drop commands from the original file. The commands table is foundational 
 
 ## Output Structure
 
-When rewriting a CLAUDE.md, produce this structure:
+When rewriting the selected file, keep its filename (`CLAUDE.md` or `AGENTS.md`) and use it as the heading in this structure:
 
 ```
-# CLAUDE.md
+# [selected filename]
 
 [one-line project identity — what it is, what it's built with]
 
@@ -110,7 +110,7 @@ When rewriting a CLAUDE.md, produce this structure:
 
 ## How to Apply
 
-When given an existing CLAUDE.md to improve:
+When given an existing `CLAUDE.md` or `AGENTS.md` to improve:
 
 1. **Identify the project identity** — extract a single sentence describing what this is. Leave it bare at the top.
 2. **Extract the directory map** — keep it bare (no `<important if>` wrapper). This is foundational context.

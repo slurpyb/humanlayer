@@ -1,0 +1,15 @@
+{
+  "name": "improve-claude-md",
+  "version": "1.0.0",
+  "description": "Rewrite a CLAUDE.md or AGENTS.md file using <important if> blocks to improve instruction adherence",
+  "author": {
+    "name": "humanlayer",
+    "email": "support@humanlayer.dev"
+  },
+  "repository": "https://github.com/humanlayer/skills",
+  "license": "MIT",
+  "keywords": ["claude-md", "agents-md", "instructions", "important-if", "claude-code", "skills", "pi-package"],
+  "pi": {
+    "skills": ["./skills/improve-claude-md/SKILL.md"]
+  }
+}
