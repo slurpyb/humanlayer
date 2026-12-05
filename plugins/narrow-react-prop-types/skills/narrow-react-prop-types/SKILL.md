@@ -21,7 +21,9 @@ The goal is to make component types describe the real live-code-path contract, t
 
 ## Workflow
 
-For an example recurring GitHub Actions workflow that runs this skill through CodeLayer, see `references/agent-narrow-component-props.yml`. Its example agent memory file is `references/narrow-component-props-memory.md`. For CI agent response formatting, see `references/response-template.md`.
+For repo-local skill discovery, use `.claude/skills/narrow-react-prop-types/SKILL.md` with Claude Code or `.pi/skills/narrow-react-prop-types/SKILL.md` with Pi. To use a different path with Pi, configure `skills` in `.pi/settings.json` or pass the file with `--skill`.
+
+For an example recurring GitHub Actions workflow that runs this skill through Pi, see `references/agent-narrow-component-props.yml`. Set the workflow's `SKILL_PATH` to the file's path in the target repo, including the Claude Code path if you share the same file. Its example agent memory file is `references/narrow-component-props-memory.md`. For CI agent response formatting, see `references/response-template.md`.
 
 ### 1. Identify the suspect component
 

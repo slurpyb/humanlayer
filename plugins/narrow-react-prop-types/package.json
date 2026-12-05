@@ -1,0 +1,15 @@
+{
+  "name": "narrow-react-prop-types",
+  "version": "1.0.0",
+  "description": "Narrow React component prop types to match live code paths",
+  "author": {
+    "name": "humanlayer",
+    "email": "support@humanlayer.dev"
+  },
+  "repository": "https://github.com/humanlayer/skills",
+  "license": "MIT",
+  "keywords": ["react", "typescript", "props", "components", "skills", "pi-package"],
+  "pi": {
+    "skills": ["./skills/narrow-react-prop-types/SKILL.md"]
+  }
+}
