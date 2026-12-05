@@ -1,0 +1,22 @@
+{
+  "name": "rpi",
+  "version": "1.1.0",
+  "description": "Research a change, work through its design, and implement it with reviewable local documents",
+  "author": {
+    "name": "humanlayer",
+    "email": "support@humanlayer.dev"
+  },
+  "repository": "https://github.com/humanlayer/skills",
+  "license": "MIT",
+  "keywords": ["research", "design", "implementation", "skills", "pi-package"],
+  "pi": {
+    "skills": [
+      "./skills/rpi/SKILL.md"
+    ],
+    "subagents": {
+      "agents": [
+        "./sub-agents"
+      ]
+    }
+  }
+}

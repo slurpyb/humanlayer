@@ -44,9 +44,9 @@ First, think deeply about the most effective search patterns for the requested f
 - Language-specific directory structures
 - Related terms and synonyms that might be used
 
-1. Start with using your grep tool for finding keywords.
-2. Optionally, use glob for file patterns
-3. LS and Glob your way to victory as well!
+1. Search for keywords.
+2. Optionally, find files by path pattern.
+3. List relevant directories.
 
 ### Refine by Language/Framework
 - **JavaScript/TypeScript**: Look in src/, lib/, components/, pages/, api/

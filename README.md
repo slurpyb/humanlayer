@@ -29,6 +29,8 @@ Then invoke `/rpi` with your task, or request a step directly:
 
 In Codex, use `$rpi` instead of `/rpi`, for example `$rpi research how the collections connect to the database`. Its default sandbox can make `.agents` read-only; grant the session write access to `.agents/artifacts`, or pass a writable task directory such as `artifacts/my-change`. RPI asks before changing a blocked destination.
 
+For Pi, run `pi install ./plugins/rpi` from a local checkout, then invoke `/skill:rpi`. Install `pi-subagents` with `pi install npm:pi-subagents` to use the bundled RPI subagents. For web research, configure web search and fetch tools available to the child session (for example, `pi-web-access`).
+
 ### show-me
 
 Explains the current topic with concise diagrams, code-shape sketches, and focused HTML artifacts.
@@ -43,6 +45,8 @@ Then invoke:
 /show-me
 ```
 
+For Pi, run `pi install ./plugins/show-me` from a local checkout, then invoke `/skill:show-me` in your project.
+
 ### visual-pr
 
 Creates or updates a pull request with a concise visual outline that helps reviewers understand the change.
@@ -56,6 +60,8 @@ Then invoke:
 ```
 /visual-pr
 ```
+
+For Pi, run `pi install ./plugins/visual-pr` from a local checkout, then invoke `/skill:visual-pr` in your project.
 
 ### improve-claude-md
 

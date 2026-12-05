@@ -55,14 +55,14 @@ The user can start at any step. After research or any design step, they can choo
 Use a separate context window for each phase by default. Save current decisions, user approvals, and unfinished questions in the document before handing off. Each next command includes the task directory and chosen flow, for example:
 
 ```text
-/rpi research .agents/artifacts/task-retries; next: PRD then TDD
-/rpi make a PRD .agents/artifacts/task-retries; flow: PRD then TDD
-/rpi make an outline .agents/artifacts/task-retries
-/rpi implement .agents/artifacts/task-retries
+<rpi-invocation> research .agents/artifacts/task-retries; next: PRD then TDD
+<rpi-invocation> make a PRD .agents/artifacts/task-retries; flow: PRD then TDD
+<rpi-invocation> make an outline .agents/artifacts/task-retries
+<rpi-invocation> implement .agents/artifacts/task-retries
 ```
 
-The user can also continue here or compact before running the next command. Feedback updates the document that owns the choice, either in the current session or through a new `/rpi` invocation:
+The user can also continue here or compact before running the next command. Feedback updates the document that owns the choice, either in the current session or through a new `<rpi-invocation>`:
 
 ```text
-/rpi update the TDD .agents/artifacts/task-retries to use the existing worker queue
+<rpi-invocation> update the TDD .agents/artifacts/task-retries to use the existing worker queue
 ```

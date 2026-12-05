@@ -9,7 +9,7 @@ Help the user research a change, work through its design, and implement it. Foll
 
 `$SKILLBASE` means the directory containing this `SKILL.md`.
 
-`<rpi-invocation>` in templates means the host's skill command: `$rpi` in Codex, `/rpi` in Claude Code, or its plugin-qualified name when the host exposes one. Render next commands with that native invocation.
+`<rpi-invocation>` in templates means the host's skill command: `/skill:rpi` in Pi, `$rpi` in Codex, `/rpi` in Claude Code, or its plugin-qualified name when the host exposes one. Render next commands with that native invocation.
 
 ## Choose the Step
 
@@ -66,11 +66,13 @@ Use artifact filenames to locate the current phase when asked what's next, then 
 
 Use the bundled agent instructions for `codebase-locator`, `codebase-analyzer`, `codebase-pattern-finder`, `web-search-researcher`, and `outline-implementer-agent` as directed by each phase.
 
-<important if="you do not have an Agent() or Task() or other tool for running subagents">
+In Pi with `pi-subagents` installed, use `subagent({ agent: "<agent-name>", task: "<brief>" })` for the named agents. If the harness requires the operator to authorize delegation, follow that requirement before dispatching.
+
+<important if="you cannot delegate in the current session">
   read the subagent instructions from $SKILLBASE/references/subagents/SUBAGENT_NAME.md
 </important>
 
-<important if="you have a tool for running subagents or delegated sessions, but the named subagents are not available">
+<important if="you can delegate but the named subagents are not available">
   read the subagent instructions from $SKILLBASE/references/subagents/SUBAGENT_NAME.md and pass them into the subagent with your main prompt, with
 <instructions>
 REFERENCE_CONTENTS

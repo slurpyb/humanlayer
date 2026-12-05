@@ -1,0 +1,17 @@
+{
+  "name": "show-me",
+  "version": "1.0.1",
+  "description": "Explain the current topic with concise diagrams, code-shape sketches, and focused HTML artifacts",
+  "author": {
+    "name": "humanlayer",
+    "email": "support@humanlayer.dev"
+  },
+  "repository": "https://github.com/humanlayer/skills",
+  "license": "MIT",
+  "keywords": ["visualization", "diagrams", "mermaid", "code", "html", "pi-package"],
+  "pi": {
+    "skills": [
+      "./skills/show-me/SKILL.md"
+    ]
+  }
+}

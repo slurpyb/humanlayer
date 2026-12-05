@@ -52,7 +52,7 @@ If you encounter a mismatch:
    `## Phase 1: Title` → `## ✅ Phase 1: Title`
    Mark the matching Implementation Overview item complete at the same time.
 
-Use the Edit tool to make these updates. This creates a persistent record of progress.
+Edit the outline file to make these updates. This creates a persistent record of progress.
 
 ## Verification Approach
 
@@ -61,8 +61,8 @@ Without an outline, run the relevant automated checks from the repository and re
 After implementing a phase:
 1. Run all automated verification commands listed in the Validation section
 2. Fix any issues before marking checkboxes complete
-3. Update checkboxes in the outline using Edit
-4. Update your TodoWrite progress when that tool is available
+3. Update checkboxes in the outline file
+4. Update your task list if the host provides one
 5. **Pause for pending human verification**: After automated checks pass, if manual checks remain, inform the parent agent or human:
    ```
    Phase [N] Complete - Ready for Manual Verification

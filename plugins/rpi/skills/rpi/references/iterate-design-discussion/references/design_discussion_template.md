@@ -13,11 +13,11 @@ repos:
 
 ## Current State
 
-<Current user experience and behavior, grounded in the research.>
+<What users see and can do today, grounded in the research.>
 
 ## Desired End State
 
-<What will be true after the change.>
+<What users will see and be able to do after the change.>
 
 ## Scope
 
@@ -35,8 +35,8 @@ repos:
 
 ## Resolved Design Questions
 
-<After the user's decision: chosen approach, rationale, and alternatives considered. Start this section empty.>
+<Choices settled by the user: chosen approach, rationale, and why alternatives were set aside. Begin empty when the user has not settled any choices.>
 
 ## Patterns to Follow
 
-<Existing code patterns with paths, short examples, and the testing approach.>
+<For each pattern: its role, source path, a short example from the existing code, how the proposed code follows it, and the existing testing approach.>

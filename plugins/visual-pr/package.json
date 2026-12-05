@@ -1,0 +1,17 @@
+{
+  "name": "visual-pr",
+  "version": "1.0.0",
+  "description": "Create or update a pull request with a concise visual outline for reviewers",
+  "author": {
+    "name": "humanlayer",
+    "email": "support@humanlayer.dev"
+  },
+  "repository": "https://github.com/humanlayer/skills",
+  "license": "MIT",
+  "keywords": ["pull-request", "code-review", "visualization", "github", "pi-package"],
+  "pi": {
+    "skills": [
+      "./skills/visual-pr/SKILL.md"
+    ]
+  }
+}

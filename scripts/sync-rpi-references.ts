@@ -47,19 +47,16 @@ for (const [phase, files] of [
   }
 }
 
-for (const name of [
-  'codebase-locator', 'codebase-analyzer', 'codebase-pattern-finder',
-  'web-search-researcher', 'outline-implementer-agent',
-]) {
-  pairs.push([
-    resolve(plugin, `agents/${name}.md`),
-    resolve(references, `subagents/${name}.md`),
-  ])
+const piTools = {
+  'codebase-locator': 'tools: grep, find, ls, bash',
+  'codebase-analyzer': 'tools: read, grep, find, ls, bash',
+  'codebase-pattern-finder': 'tools: read, grep, find, ls, bash',
+  'web-search-researcher': 'excludeTools: edit, write',
+  'outline-implementer-agent': 'tools: read, edit, write, grep, find, ls, bash',
 }
 
-for (const [source, target] of pairs) {
-  const content = readFileSync(source, 'utf8')
-  if (process.argv.includes('--check')) {
+function sync(target: string, content: string) {
+  if (checking) {
     if (readFileSync(target, 'utf8') !== content) throw new Error(`Reference differs: ${target}`)
   } else {
     mkdirSync(dirname(target), { recursive: true })
@@ -67,4 +64,26 @@ for (const [source, target] of pairs) {
   }
 }
 
-console.log(`${pairs.length} RPI reference copies ${process.argv.includes('--check') ? 'verified' : 'synced'}`)
+for (const [source, target] of pairs) sync(target, readFileSync(source, 'utf8'))
+
+for (const [name, tools] of Object.entries(piTools)) {
+  const source = readFileSync(resolve(plugin, `agents/${name}.md`), 'utf8')
+  sync(resolve(references, `subagents/${name}.md`), source)
+
+  const [, frontmatter, prompt] = source.split(/^---\n/m, 3)
+  const { description } = Bun.YAML.parse(frontmatter) as { description: string }
+  const pi = [
+    '---',
+    `name: ${name}`,
+    `description: ${JSON.stringify(description)}`,
+    tools,
+    'inheritProjectContext: true',
+    'skills: rpi',
+    'skillPath: ../skills/rpi/SKILL.md',
+    '---',
+    prompt,
+  ].join('\n')
+  sync(resolve(plugin, `sub-agents/${name}.md`), pi)
+}
+
+console.log(`RPI references and Pi subagents ${checking ? 'verified' : 'synced'}`)

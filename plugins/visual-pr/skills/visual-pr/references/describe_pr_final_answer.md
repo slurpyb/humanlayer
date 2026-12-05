@@ -1,7 +1,7 @@
 ### Status
 
 - PR: [#{number} - {title}]({pr_url})
-- Description saved: [.humanlayer/tasks/{task-dir}/pr-description.md](cloud permalink from hook)
+- Description saved: `{description_path}` (link to a permalink if the host provides one)
 - Ticket: [{TICKET_ID}]({ticket_url}) (if applicable)
 
 ### Summary
