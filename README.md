@@ -78,7 +78,7 @@ For Pi, run `pi install ./plugins/improve-claude-md` from a local checkout, then
 Rewrites an existing `AGENTS.md` for Pi or other coding agents that use the file. It keeps project context and commands, and uses `<important if>` blocks to show when task-specific rules apply.
 
 ```bash
-npx skills add humanlayer/skills --skill improve-agents-md
+npx skills add slurpyb/humanlayer --skill improve-agents-md
 ```
 
 Then invoke the skill by name in your harness. For Pi, run `pi install ./plugins/improve-agents-md` from a local checkout, then invoke `/skill:improve-agents-md` in your project.
