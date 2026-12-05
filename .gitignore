@@ -1,3 +1,7 @@
 
 # Riptide artifacts (cloud-synced)
 .humanlayer/tasks/
+.DS_Store
+.env*
+!.envrc
+node_modules
