@@ -59,7 +59,7 @@ Then invoke:
 
 ### improve-claude-md
 
-Rewrites your CLAUDE.md using `<important if>` blocks to improve instruction adherence.
+Rewrites your `CLAUDE.md` (Claude Code) or `AGENTS.md` (Pi) using `<important if>` blocks to scope instructions to the tasks they apply to.
 
 ```bash
 npx skills add humanlayer/skills --skill improve-claude-md
@@ -70,6 +70,8 @@ Then in your project:
 ```
 /improve-claude-md
 ```
+
+For Pi, run `pi install ./plugins/improve-claude-md` from a local checkout, then invoke `/skill:improve-claude-md` in your project.
 
 ### narrow-react-prop-types
 
@@ -84,6 +86,8 @@ Then in your project:
 ```
 /narrow-react-prop-types
 ```
+
+For Pi, run `pi install ./plugins/narrow-react-prop-types` from a local checkout, then invoke `/skill:narrow-react-prop-types` in your project.
 
 ### build-iterated-agentic-loop
 
