@@ -132,12 +132,16 @@ jobs:
         if: steps.agent_gate.outputs.run_agent == 'true'
         run: bun install --frozen-lockfile
 
+      - name: Install Pi
+        if: steps.agent_gate.outputs.run_agent == 'true'
+        run: npm install -g @earendil-works/pi-coding-agent
+
       - name: Run coding agent
         if: steps.agent_gate.outputs.run_agent == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FORCE_COLOR: "3"
+          SKILL_PATH: .agents/skills/<skill-name>/SKILL.md
           TARGET_PATH: ${{ github.event.inputs.target_path }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           PR_NUMBER: ${{ steps.agent_gate.outputs.number }}
@@ -145,46 +149,34 @@ jobs:
         run: |
           set -o pipefail
 
-          MEMORY_CONTENT="$(cat .github/agent-memory/<task-slug>.md)"
-
           if [ "${{ github.event_name }}" = "issue_comment" ]; then
             # Build an iteration-specific prompt from PR body, comments, review comments,
             # the triggering /iterate feedback, and the current workflow memory file.
             # NOTE: Update the path to agent-iteration.ts based on where you installed it
             # (.github/scripts/, ci-scripts/, or scripts/)
-            bun .github/scripts/agent-iteration.ts \
+            PI_MODEL=anthropic/claude-sonnet-4-6
+            PROMPT="$(bun .github/scripts/agent-iteration.ts \
               --command prompt \
               --workflow agent-<task-slug> \
               --memory .github/agent-memory/<task-slug>.md \
               --repo "$GITHUB_REPOSITORY" \
               --pr-number "$PR_NUMBER" \
-              --comment-body "$COMMENT_BODY" > /tmp/codelayer-prompt.md
-
-            # NOTE: Replace with agent runner from references/agent-runner-templates.md
-            bunx @humanlayer/cli@latest codelayer \
-              --provider anthropic \
-              --model claude-sonnet-4-6 \
-              --thinking high \
-              --prompt "$(cat /tmp/codelayer-prompt.md)" \
-              2>&1 | tee /tmp/agent-output.txt
-
-            # NOTE: Replace with agent-specific extraction from references/agent-runner-templates.md
-            cat /tmp/agent-output.txt | sed 's/\x1b\[[0-9;]*m//g' > /tmp/pr-body.md
-            exit 0
-          fi
-
-          TARGET_INSTRUCTION=""
-          if [ -n "$TARGET_PATH" ]; then
-            TARGET_INSTRUCTION="
+              --comment-body "$COMMENT_BODY")"
+          else
+            PI_MODEL=anthropic/claude-opus-4-8
+            MEMORY_CONTENT="$(cat .github/agent-memory/<task-slug>.md)"
+            TARGET_INSTRUCTION=""
+            if [ -n "$TARGET_PATH" ]; then
+              TARGET_INSTRUCTION="
 
           ## Target Request
 
           The user requested this path or package: $TARGET_PATH
 
           Start there instead of picking a target automatically."
-          fi
+            fi
 
-          PROMPT="$(cat <<EOF
+            PROMPT="$(cat <<EOF
           <paste prompt-template.md here and replace placeholders>
 
           ${TARGET_INSTRUCTION}
@@ -194,24 +186,11 @@ jobs:
           $MEMORY_CONTENT
           EOF
           )"
+          fi
 
-          # NOTE: Replace this block with the agent runner from references/agent-runner-templates.md
-          # Each agent has different output formats - see that file for extraction steps.
-          bunx @humanlayer/cli@latest codelayer \
-            --provider anthropic \
-            --model claude-opus-4-8 \
-            --thinking high \
-            --prompt "$PROMPT" \
-            2>&1 | tee /tmp/agent-output.txt
-
-      # NOTE: Response extraction is agent-specific. See references/agent-runner-templates.md
-      # for the correct extraction step for your chosen agent.
-      - name: Extract PR body
-        if: steps.agent_gate.outputs.run_agent == 'true' && github.event_name != 'issue_comment'
-        run: |
-          # CodeLayer example - strip ANSI codes from output
-          # Replace with agent-specific extraction from agent-runner-templates.md
-          cat /tmp/agent-output.txt | sed 's/\x1b\[[0-9;]*m//g' > /tmp/pr-body.md
+          # NOTE: For another agent, use the runner and response extraction in references/agent-runner-templates.md.
+          pi --no-session --skill "$SKILL_PATH" --model "$PI_MODEL" --thinking high --print -- "$PROMPT" \
+            | tee /tmp/agent-output.txt /tmp/pr-body.md
 
       - name: Push and create PR
         if: steps.agent_gate.outputs.run_agent == 'true' && github.event_name != 'issue_comment'

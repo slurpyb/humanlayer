@@ -6,6 +6,30 @@ Each agent outputs differently, so response extraction varies. The goal is to ge
 
 ---
 
+## Pi
+
+Secret: provider-specific, for example `ANTHROPIC_API_KEY` for an Anthropic model.
+
+```yaml
+- uses: actions/setup-node@v4
+  with:
+    node-version: 24
+- run: npm install -g @earendil-works/pi-coding-agent
+- name: Run Pi
+  env:
+    ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    PI_MODEL: anthropic/<model-id>
+    SKILL_PATH: .agents/skills/<skill-name>/SKILL.md
+  run: |
+    set -o pipefail
+    pi --no-session --skill "$SKILL_PATH" --model "$PI_MODEL" --print -- "$PROMPT" \
+      | tee /tmp/agent-output.txt /tmp/pr-body.md
+```
+
+**Response extraction:** Pi's print mode writes the final assistant text to stdout. No additional extraction needed.
+
+---
+
 ## Claude Code
 
 Secret: `ANTHROPIC_API_KEY`.

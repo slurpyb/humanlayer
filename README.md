@@ -99,6 +99,8 @@ Then in your project:
 /build-iterated-agentic-loop
 ```
 
+For Pi, run `pi install ./plugins/build-iterated-agentic-loop` from a local checkout, then invoke `/skill:build-iterated-agentic-loop` in your project.
+
 ### design-control-loop
 
 Interviews you to design an agentic control loop — sensor, controller, actuator, and disturbances — tailored to your codebase, then builds it as locally-runnable components plus a scheduled coding-agent workflow.

@@ -21,7 +21,7 @@ The goal is to make component types describe the real live-code-path contract, t
 
 ## Workflow
 
-For an example recurring GitHub Actions workflow that runs this skill through CodeLayer, see `references/agent-narrow-component-props.yml`. Its example agent memory file is `references/narrow-component-props-memory.md`.
+For an example recurring GitHub Actions workflow that runs this skill through CodeLayer, see [agent-narrow-component-props.yml](https://github.com/humanlayer/skills/blob/main/plugins/narrow-react-prop-types/skills/narrow-react-prop-types/references/agent-narrow-component-props.yml). Its example agent memory file is [narrow-component-props-memory.md](https://github.com/humanlayer/skills/blob/main/plugins/narrow-react-prop-types/skills/narrow-react-prop-types/references/narrow-component-props-memory.md).
 
 ### 1. Identify the suspect component
 
@@ -147,7 +147,7 @@ bun --bun run typecheck --filter <package>
 ```
 
 ### 11. Read the response template and format your final asnwer
-Read the response template at `references/final-response-template.md` and format your answer accordingly.
+Read the [response template](https://github.com/humanlayer/skills/blob/main/plugins/narrow-react-prop-types/skills/narrow-react-prop-types/references/response-template.md) and format your answer accordingly.
 
 ## Review Checklist
 

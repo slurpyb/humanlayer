@@ -11,12 +11,12 @@ The target shape is an iterated agentic loop: a focused skill defines the agent'
 
 ## Outputs
 
-Create or update these files in the target repo:
+Create or update these files in the target repo (skill paths shown for Pi):
 
-- `.claude/skills/<skill-name>/SKILL.md` for the repo-local agent behavior.
+- `.agents/skills/<skill-name>/SKILL.md` for the repo-local agent behavior.
 - `.github/workflows/agent-<task-name>.yml` for the recurring coding-agent automation.
 - `.github/agent-memory/<task-name>.md` for stable feedback and scope constraints.
-- Optional references under `.claude/skills/<skill-name>/references/` when the skill needs templates, examples, or long supporting material.
+- Optional references under `.agents/skills/<skill-name>/references/` when the skill needs templates, examples, or long supporting material.
 
 ## Workflow
 
@@ -27,7 +27,7 @@ Read before asking setup questions:
 - Existing `.github/workflows/*.yml` and `.github/actions/**` to understand runner, checkout, dependency install, cache, and PR patterns.
 - Package manager files such as `package.json`, `bun.lock`, `pnpm-lock.yaml`, `yarn.lock`, `package-lock.json`, `pyproject.toml`, `go.mod`, or `Cargo.toml`, or other package management-related files
 - Existing validation scripts, especially typecheck, lint, test, quality, format, and package-scoped commands.
-- Existing `.claude/skills` and `.agents/skills` to avoid duplicating conventions.
+- Existing repo-local skills, including `.agents/skills`, to avoid duplicating conventions.
 
 Completion criterion: you can name the repo's package manager, install command, likely validation commands, and existing workflow conventions.
 
@@ -35,7 +35,7 @@ Completion criterion: you can name the repo's package manager, install command, 
 
 Walk the user through these decisions. Recommend defaults from repo evidence instead of presenting a blank form.
 
-1. **Coding Agent**: Claude Code, Codex, OpenCode, or CodeLayer. Explain the required secret and headless command for the recommended choice. Use `references/agent-runner-templates.md`. CodeLayer is Humanlayer's ultra-lightweight agent harness.
+1. **Coding Agent**: Pi, Claude Code, Codex, OpenCode, or CodeLayer. Explain the required secret and headless command for the recommended choice. Use `references/agent-runner-templates.md`. CodeLayer is Humanlayer's ultra-lightweight agent harness.
 2. **Cadence**: daily, weekly, weekdays, monthly, manual-only, or custom cron. Recommend a cadence based on task risk and review burden - most likely weekdays, daily, or weekly. 
 3. **Task**: What task should the agent loop accomplish?
   - Are there existing skills for doing this? (you can do research before asking the user this)
@@ -90,14 +90,14 @@ Write a repo-local skill that captures the agent's judgement for this task. The 
 
 Use these skill-writing rules:
 
-- Put ordered behavior in `SKILL.md` in the skill directory (`.claude/skill-slug-here` or `.agents/skill-slug-here` depending on repo patterns and user preferences) steps with checkable completion criteria  
+- Put ordered behavior in `SKILL.md` as steps with checkable completion criteria. Use `.agents/skills/<skill-name>/` for Pi or the chosen runner's native skill directory.
 - Move long templates and examples into sibling reference files, then point to them from `SKILL.md`.
 - Keep one source of truth for each rule; do not repeat the same guidance in the skill, prompt, and memory file.
 - Include a response template as a reference file (e.g., `references/response-template.md` under the skill directory) that defines how the CI agent should format its final output. The skill should instruct the agent to read and follow this template when formatting its final response which will be used as the PR body.
 - Use the skill template in `references/skill-template.md`. An EXAMPLE skill can be found in `references/example-skill.md`
 - You may refer to https://agentskills.io/specification to understand skill specification. 
 
-**IMPORTANT**: the `name` field in the `SKILL.md` frontmatter must match the skill slug - e.g. a skill with name `fix-eslint-issues` must be in `.claude/skills/fix-eslint-issues/SKILL.md` or `.agents/skills/fix-eslint-issues/SKILL.md`
+**IMPORTANT**: the `name` field in the `SKILL.md` frontmatter must match the skill slug - e.g. a skill with name `fix-eslint-issues` must be in `.agents/skills/fix-eslint-issues/SKILL.md`
 
 
 
@@ -147,7 +147,7 @@ Required customizations:
 - Dependency install command.
 - Coding-agent install, secret, and headless run command (from `references/agent-runner-templates.md`).
 - Response extraction step: each agent outputs differently (JSON, stream-json, plain text). Use the agent-specific extraction from `references/agent-runner-templates.md` to get the final response into `/tmp/pr-body.md` for the PR body.
-- Skill name, scope, validation commands, and memory path.
+- Skill name and path (`SKILL_PATH` for Pi), scope, validation commands, and memory path.
 - PR bounding gate: the workflow checks for open PRs with the agent label before running. Configure the bound based on the user's choice from step 2 (default: 1). The gate uses `gh pr list --label "$AGENT_LABEL" --state open` and compares the count. If bounding is disabled, remove the gate step entirely.
 - If `/iterate` is enabled: install `references/agent-iteration.ts` to the user's preferred location and update the workflow paths to match. The script handles both PR footer generation and iteration prompt building. This file can be run with the user's preferred typescript toolchain (node with type-stripping, **Bun (recommended)**, Deno, tsx, etc) or can at the user's request be rewritten into another language.
 
@@ -205,7 +205,7 @@ Completion criterion: the workflow appears in the Actions tab and can be trigger
 ## Reference Files
 
 - `references/workflow-template.yml` - coding-agent GitHub Actions workflow skeleton.
-- `references/agent-runner-templates.md` - headless commands and secrets for Claude Code, Codex, OpenCode, and CodeLayer.
+- `references/agent-runner-templates.md` - headless commands and secrets for Pi, Claude Code, Codex, OpenCode, and CodeLayer.
 - `references/agent-iteration.ts` - helper script for `/iterate` support (PR footer and iteration prompt building). Install to `.github/scripts/`, `ci-scripts/`, or `scripts/` based on user preference.
 - `references/prompt-template.md` - embedded prompt structure for the workflow.
 - `references/memory-template.md` - agent-memory file skeleton.

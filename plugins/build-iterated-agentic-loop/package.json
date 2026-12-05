@@ -1,0 +1,15 @@
+{
+  "name": "build-iterated-agentic-loop",
+  "version": "1.0.0",
+  "description": "Build a repo-local skill plus an iterated coding-agent workflow, prompt, and memory file",
+  "author": {
+    "name": "humanlayer",
+    "email": "support@humanlayer.dev"
+  },
+  "repository": "https://github.com/humanlayer/skills",
+  "license": "MIT",
+  "keywords": ["iterated-agentic-loop", "coding-agents", "github-actions", "skills", "pi-package"],
+  "pi": {
+    "skills": ["./skills/build-iterated-agentic-loop/SKILL.md"]
+  }
+}
