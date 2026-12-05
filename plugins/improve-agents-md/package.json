@@ -1,0 +1,15 @@
+{
+  "name": "improve-agents-md",
+  "version": "1.0.0",
+  "description": "Rewrite an AGENTS.md file using <important if> blocks to scope task-specific instructions",
+  "author": {
+    "name": "humanlayer",
+    "email": "support@humanlayer.dev"
+  },
+  "repository": "https://github.com/humanlayer/skills",
+  "license": "MIT",
+  "keywords": ["agents-md", "instructions", "important-if", "skills", "pi-package"],
+  "pi": {
+    "skills": ["./skills/improve-agents-md/SKILL.md"]
+  }
+}

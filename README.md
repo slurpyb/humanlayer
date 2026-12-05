@@ -73,6 +73,16 @@ Then in your project:
 
 For Pi, run `pi install ./plugins/improve-claude-md` from a local checkout, then invoke `/skill:improve-claude-md` in your project.
 
+### improve-agents-md
+
+Rewrites an existing `AGENTS.md` for Pi or other coding agents that use the file. It keeps project context and commands, and uses `<important if>` blocks to show when task-specific rules apply.
+
+```bash
+npx skills add humanlayer/skills --skill improve-agents-md
+```
+
+Then invoke the skill by name in your harness. For Pi, run `pi install ./plugins/improve-agents-md` from a local checkout, then invoke `/skill:improve-agents-md` in your project.
+
 ### narrow-react-prop-types
 
 Narrows React component prop types to match live code paths instead of Storybook, test, or mock-only states.
