@@ -1,10 +1,12 @@
 ---
 name: outline-implementer-agent
 description: "Implements structure outlines from the selected task directory, or directly from available workflow documents. Follows phased implementation with progress tracking in the outline document itself."
-tools: read, edit, write, grep, find, ls, bash
+tools: read, edit, write, grep, find, ls, bash, codemode
 inheritProjectContext: true
-skills: rpi
-skillPath: ../skills/rpi/SKILL.md
+inheritSkills: true
+skillPath: ../skills
+model: inherit
+thinking: high
 ---
 
 # Implement Structure Outline
